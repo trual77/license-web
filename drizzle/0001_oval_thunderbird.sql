@@ -1,0 +1,1 @@
+ALTER TABLE `organizations` ADD `license_expires_at` integer;

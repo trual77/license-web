@@ -1,0 +1,49 @@
+{
+  "name": "license-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "build:cli": "esbuild scripts/cli.ts --bundle --platform=node --target=node22 --format=cjs --outfile=.next/standalone/cli.cjs --external:better-sqlite3",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "cli": "tsx scripts/cli.ts"
+  },
+  "dependencies": {
+    "@mantine/core": "^7.15.1",
+    "@mantine/hooks": "^7.15.1",
+    "@tabler/icons-react": "^3.26.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.10.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.38.3",
+    "next": "^15.1.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "drizzle-kit": "^0.30.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.1.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

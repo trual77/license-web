@@ -1,0 +1,127 @@
+/* ─── Общие стили ───────────────────────────────────────────────────── */
+
+.table {
+  table-layout: fixed;
+  width: var(--org-table-width);
+  min-width: var(--org-table-width);
+  margin: 0 auto;
+}
+
+.table th,
+.table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-org      { width: var(--col-org); }
+.col-license  { width: var(--col-license); }
+.col-max-keys { width: var(--col-max-keys); }
+.col-issued   { width: var(--col-issued); }
+.col-limits   { width: var(--col-limits); }
+.col-actions  { width: var(--col-actions); }
+
+.sticky-col {
+  position: sticky;
+  left: 0;
+  background-color: var(--mantine-color-body);
+  z-index: 1;
+}
+
+/* ─── Вариант 0: < 500px (очень узкий смартфон) — 600px ─────────────── */
+
+@media (max-width: 499px) {
+  .table {
+    --org-table-width: 600px;
+    --col-org:      160px;
+    --col-license:   80px;
+    --col-max-keys:  80px;
+    --col-issued:    80px;
+    --col-limits:   100px;
+    --col-actions:  100px;
+  }
+
+  /* На узких экранах первая колонка не залипает */
+  .sticky-col {
+    position: static;
+    background-color: transparent;
+    z-index: auto;
+  }
+}
+
+/* ─── Вариант 1: 500–767px (смартфон) — 700px ───────────────────────── */
+
+@media (min-width: 500px) and (max-width: 767px) {
+  .table {
+    --org-table-width: 700px;
+    --col-org:      200px;
+    --col-license:  100px;
+    --col-max-keys: 100px;
+    --col-issued:   100px;
+    --col-limits:   100px;
+    --col-actions:  100px;
+  }
+
+  /* На узких экранах первая колонка не залипает */
+  .sticky-col {
+    position: static;
+    background-color: transparent;
+    z-index: auto;
+  }
+}
+
+/* ─── Вариант 2: ≥ 768px (планшет) — 900px ──────────────────────────── */
+
+@media (min-width: 768px) {
+  .table {
+    --org-table-width: 900px;
+    --col-org:      220px;
+    --col-license:  160px;
+    --col-max-keys: 120px;
+    --col-issued:   120px;
+    --col-limits:   160px;
+    --col-actions:  120px;
+  }
+}
+
+/* ─── Вариант 3: ≥ 1024px (ноутбук) — 1100px ────────────────────────── */
+
+@media (min-width: 1024px) {
+  .table {
+    --org-table-width: 1100px;
+    --col-org:      240px;
+    --col-license:  280px;
+    --col-max-keys: 140px;
+    --col-issued:   140px;
+    --col-limits:   180px;
+    --col-actions:  120px;
+  }
+}
+
+/* ─── Вариант 4: ≥ 1280px (десктоп) — 1300px ────────────────────────── */
+
+@media (min-width: 1280px) {
+  .table {
+    --org-table-width: 1300px;
+    --col-org:      260px;
+    --col-license:  340px;
+    --col-max-keys: 150px;
+    --col-issued:   150px;
+    --col-limits:   220px;
+    --col-actions:  180px;
+  }
+}
+
+/* ─── Вариант 5: ≥ 1600px (широкий монитор) — 1520px ────────────────── */
+
+@media (min-width: 1600px) {
+  .table {
+    --org-table-width: 1520px;
+    --col-org:      280px;
+    --col-license:  400px;
+    --col-max-keys: 180px;
+    --col-issued:   180px;
+    --col-limits:   260px;
+    --col-actions:  220px;
+  }
+}
