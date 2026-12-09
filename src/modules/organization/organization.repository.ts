@@ -27,7 +27,7 @@ export async function findAllWithKeyCounts(): Promise<OrganizationRow[]> {
       license: organizations.license,
       maxKeys: organizations.maxKeys,
       maxUsers: organizations.maxUsers,
-      licenseExpiresAt: organizations.licenseExpiresAt,   // ← новое
+      licenseExpiresAt: organizations.licenseExpiresAt,
       issuedKeys: count(keys.id),
     })
     .from(organizations)
